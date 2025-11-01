@@ -4,11 +4,9 @@ import { vec } from '@shopify/react-native-skia';
 import Matter from 'matter-js';
 import { useEffect, useRef, useState } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { Ball } from './app/Ball';
+import { CuttingLine } from './app/CuttingLine';
 import {
-  ball,
   BALL_SIZE,
-  ballCoords,
   box,
   BOX_SIZE,
   boxCoords,
@@ -17,11 +15,8 @@ import {
 } from './app/GameObjects';
 
 export default function App() {
-  const [elements, setElements] = useState<GameObjects[]>([
-    ballCoords,
-    boxCoords,
-  ]);
-  const boxesWorld = useRef([ball, box]);
+  const [elements, setElements] = useState<GameObjects[]>([boxCoords]);
+  const boxesWorld = useRef([box]);
 
   useEffect(() => {
     let animationFrame: any;
@@ -53,7 +48,11 @@ export default function App() {
   return (
     <GestureHandlerRootView>
       <View style={styles.container}>
-        <Ball elements={elements} />
+        {/* <Ball elements={elements} /> */}
+        <CuttingLine
+          elements={elements}
+          onCut={(count) => console.log(`Cut ${count} pieces`)}
+        />
       </View>
     </GestureHandlerRootView>
   );

@@ -62,4 +62,4 @@ export const box = Matter.Bodies.rectangle(
   }
 );
 
-Matter.World.add(world, [ball, box, bottomWall]);
+Matter.World.add(world, [box, bottomWall]);
